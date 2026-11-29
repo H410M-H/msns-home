@@ -1,44 +1,65 @@
-# msns-home
+# M. S. Naz High School — Official Web Platform (`msns-home`)
 
-Public website of M. S. Naz High School — https://www.msns.edu.pk
+[![CI](https://github.com/H410M-H/msns-home/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/H410M-H/msns-home/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/msns-home?include_prereleases&style=flat-square)](https://github.com/H410M-H/msns-home/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/msns-home?style=flat-square)](https://github.com/H410M-H/msns-home/discussions)
+[![Live Site](https://img.shields.io/badge/Live-msns.edu.pk-10b981?style=flat-square)](https://www.msns.edu.pk)
 
-Next.js 15 (App Router), React 19, Tailwind CSS 4, deployed on Vercel. Media
-and documents are served from a Cloudflare R2 bucket that is shared with the
-LMS (`lms.msns.edu.pk`).
+Official public-facing website, online admissions portal, academic prospectus, media gallery, and student downloads platform for **M. S. Naz High School** ([https://www.msns.edu.pk](https://www.msns.edu.pk)).
 
-## Development
+## 📸 Screenshots
 
-```sh
+| Home & Results Showcase | Academics Curriculum |
+| :---: | :---: |
+| ![Home](docs/screenshots/home.png) | ![Academics](docs/screenshots/academics.png) |
+
+| Admissions Portal |
+| :---: |
+| ![Admissions](docs/screenshots/admission.png) |
+
+## ✨ Key Features
+
+- **Modern Institutional Portal**: Dedicated routes for `/about`, `/academics`, `/admission`, `/admission/apply`, `/campus`, `/achievements`, `/faculty`, `/downloads`, `/resources`, and campus locations (`/ghakhar`, `/wazirabad`).
+- **Dual-Tier Media Pipeline**:
+  - **Ingress**: Server-side Sharp image compression (EXIF orientation normalization, `<= 2048px` clamping, AVIF/WebP/MozJPEG) uploaded to **Cloudflare R2** via AWS S3 SDK.
+  - **Egress**: Immutable CDN caching (`Cache-Control: public, max-age=31536000, immutable`) via `/api/images/[...key]` and Next.js Image Optimization.
+- **SEO & Discoverability**: Canonical metadata, OpenGraph assets, search crawler ping script (`npm run ping:crawlers`), and Google Maps integration.
+- **Interactive Motion & UI**: Radix UI primitives, Tailwind CSS v4, kinetic headings, 3D tilt cards, and WhatsApp admissions assistance.
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling & UI | Tailwind CSS v4, Radix UI, Lucide Icons |
+| Storage | Cloudflare R2 (`@aws-sdk/client-s3`) |
+| Email & Maps | SMTP / Nodemailer, Google Maps API |
+| Deployment | Vercel (`vercel.json`) + Cloudflare Edge |
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/H410M-H/msns-home.git
+cd msns-home
 npm ci
-cp .env.example .env.local   # fill in values
+cp .env.example .env.local
 npm run dev
 ```
 
-Checks (also run in CI on every pull request):
+### Environment Variables
 
-```sh
-npm run typecheck
-npm run lint
-SKIP_ENV_VALIDATION=1 npm run build
-```
+Configure `.env.local` using `.env.example`:
+- `AWS_ENDPOINT_URL`, `AWS_DEFAULT_REGION`, `AWS_S3_BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
+- `GALLERY_API_SECRET`, `GOOGLE_MAPS_API_KEY`
 
-## Layout
+### Scripts
 
-- `src/app` — pages and route handlers
-  - `api/images` — streams public media (`gallery/`, `videos/`, `logos/`,
-    `social/`, `placeholders/`) from R2; `api/images/resolve/<name>` looks an
-    image up by filename
-  - `api/documents` — lists and serves PDFs under `documents/`
-    (`/documents/*` is rewritten here)
-  - `api/gallery` — authenticated upload/delete (`GALLERY_API_SECRET`)
-  - `api/admission/apply` — online admission form; emails the office via SMTP
-  - `api/google-reviews` — Google Places reviews, cached for a day
-- `src/components` — UI and page sections
-- `src/lib` — R2 client, email, image helpers
-- `scripts/` — content generation and upload scripts; `scripts/legacy/` holds
-  one-off migrations that have already run
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run typecheck` | TypeScript strict check |
+| `npm run lint` | Run ESLint |
+| `npm run media:avif` | Convert/optimize media assets to AVIF |
+| `npm run ping:crawlers` | Ping search engines on deployment |
 
-## Environment
-
-See `.env.example`. Security headers and the Content Security Policy are set in
-`next.config.js`; add any new third-party origin there.
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for deep media pipeline documentation.
