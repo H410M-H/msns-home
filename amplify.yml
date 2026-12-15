@@ -7,7 +7,7 @@ frontend:
         - npm ci
     build:
       commands:
-        - env | grep -e NEXT_PUBLIC_ >> .env.production
+        - env | grep -e NEXT_PUBLIC_ >> .env.production || true
         - SKIP_ENV_VALIDATION=1 npm run build
   artifacts:
     baseDirectory: .next
