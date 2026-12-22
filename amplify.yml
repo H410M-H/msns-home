@@ -5,10 +5,11 @@ frontend:
       commands:
         - nvm use 20
         - npm ci --include=dev
-    build:
+        build:
       commands:
         - env | grep -e '^S3_\|^GOOGLE_MAPS_API_KEY\|^SMTP_\|^GALLERY_API_SECRET\|^NODE_ENV\|^SKIP_ENV_VALIDATION\|^NEXT_PUBLIC_' >> .env.production || true
         - SKIP_ENV_VALIDATION=1 npm run build
+        - '[ -d .next/standalone ] && echo ''{"type":"commonjs"}'' > .next/standalone/package.json || true'
         - cp .env.production .next/standalone/.env.production || true
   artifacts:
     baseDirectory: .next
