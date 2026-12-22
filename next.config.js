@@ -23,6 +23,7 @@ const r2Hostname = (() => {
   }
 })();
 
+/** @type {Array<{ protocol: "https", hostname: string }>} */
 const remotePatterns = [
   {
     protocol: "https",
