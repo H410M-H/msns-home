@@ -7,6 +7,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { unstable_cache } from "next/cache";
 import { env } from "~/env.js";
+import mediaManifest from "./media-manifest.json";
 
 // Clean endpoint host (strip bucket path suffix if present)
 let endpointHost = env.AWS_ENDPOINT_URL;
@@ -90,6 +91,9 @@ export const listObjects = unstable_cache(
 
 /** Gallery and video objects, newest first. */
 async function listMediaObjects(): Promise<ListedObject[]> {
+  if (!env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
+    return mediaManifest as ListedObject[];
+  }
   const [gallery, videos] = await Promise.all([
     listObjects("gallery/"),
     listObjects("videos/"),
