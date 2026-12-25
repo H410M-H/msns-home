@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { HeroHome } from "~/components/blocks/landing/HeroSection";
 import { Toaster } from "~/components/ui/sonner";
 import ErrorBoundary from "~/components/error-boundary";
+import { KineticMarquee } from "~/components/motion/KineticMarquee";
 
 const FeaturesSection = dynamic(() =>
   import("~/components/blocks/landing/FeaturesSection").then(
@@ -154,11 +155,13 @@ export default function HomeClient() {
         </ErrorBoundary>
       )}
       <Toaster richColors closeButton />
+      <KineticMarquee />
       <FeaturesSection />
       <ErrorBoundary><InfiniteGallery images={galleryImages} speed={1.0} visibleCount={12} /></ErrorBoundary>
       <LMSAppShowcase />
       <QuickLinksSection />
       <TestimonialsSection />
+      <KineticMarquee reverse />
       <CTASection />
     </main>
   );

@@ -9,6 +9,8 @@ import { Header } from "~/components/blocks/nav/Header";
 import { FloatingWhatsApp } from "~/components/blocks/FloatingWhatsApp";
 import { Toaster } from "~/components/ui/sonner";
 import { MotionProvider } from "~/components/motion/MotionProvider";
+import { GeoField } from "~/components/motion/GeoField";
+import { MotionEnhancer } from "~/components/motion/MotionEnhancer";
 import { SchoolSchema, LMSApplicationSchema } from "~/components/SEOSchema";
 
 export const metadata: Metadata = {
@@ -150,6 +152,8 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         <MotionProvider>
+          <GeoField />
+          <MotionEnhancer />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
