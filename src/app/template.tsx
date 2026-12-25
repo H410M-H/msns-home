@@ -20,8 +20,8 @@ export default function Template({ children }: { children: ReactNode }) {
   // this wrapper the containing block for position: fixed popups.
   return (
     <motion.div
-      initial={animate ? { opacity: 0, y: 26, scale: 0.992 } : false}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={animate ? { opacity: 0, y: 16 } : false}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 170, damping: 24, mass: 0.8 }}
     >
       {children}

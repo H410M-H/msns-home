@@ -18,17 +18,29 @@ export function MotionEnhancer() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
 
-    const onPointer = (e: PointerEvent) => {
-      root.style.setProperty("--mx", String(e.clientX / window.innerWidth - 0.5));
-      root.style.setProperty("--my", String(e.clientY / window.innerHeight - 0.5));
-    };
-    const onScroll = () => {
+    // rAF-throttled: at most one style write per frame, no scroll jank.
+    let raf = 0;
+    let px = 0.5;
+    let py = 0.5;
+    const flush = () => {
+      raf = 0;
+      root.style.setProperty("--mx", String(px - 0.5));
+      root.style.setProperty("--my", String(py - 0.5));
       const max = document.body.scrollHeight - window.innerHeight;
       root.style.setProperty("--scrollp", max > 0 ? String(window.scrollY / max) : "0");
     };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(flush);
+    };
+    const onPointer = (e: PointerEvent) => {
+      px = e.clientX / window.innerWidth;
+      py = e.clientY / window.innerHeight;
+      schedule();
+    };
+    const onScroll = schedule;
     if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    flush();
 
     let io: IntersectionObserver | undefined;
     if (!reduced && "IntersectionObserver" in window) {
@@ -49,6 +61,8 @@ export function MotionEnhancer() {
       targets.forEach((el, i) => {
         // Skip above-the-fold / hero-sized blocks so LCP never waits.
         if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+        // A reveal transform on an ancestor breaks position:sticky inside it.
+        if (el.querySelector('[class*="sticky"]')) return;
         el.classList.add("geo-reveal");
         el.style.setProperty("--geo-delay", `${(i % 4) * 70}ms`);
         io?.observe(el);
@@ -57,6 +71,7 @@ export function MotionEnhancer() {
     return () => {
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
       io?.disconnect();
     };
   }, [pathname]);
