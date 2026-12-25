@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { BreadcrumbSchema } from "~/components/SEOSchema";
+import { KineticMarquee } from "~/components/motion/KineticMarquee";
+import { TiltCard } from "~/components/motion/TiltCard";
 
 export const metadata: Metadata = {
   title: "Campus Facilities & Infrastructure | Solar, STEM & Transport",
@@ -158,104 +160,119 @@ const facilities = [
   },
 ];
 
+const stats = [
+  { value: "100%", label: "Solar Backup" },
+  { value: "15 TB", label: "Cloud LMS" },
+  { value: "34+", label: "Towns Served" },
+  { value: "2004", label: "Since" },
+];
+
+const photos = [
+  "gallery/Landing/DSC_6082_ogohxu.jpg",
+  "gallery/Landing/IMG_3095_y27vai.jpg",
+  "gallery/Landing/DSC_5049_ojzbjj.jpg",
+  "gallery/Landing/IMG_3033_fdu53k.jpg",
+];
+
 export default function CampusPage() {
   const breadcrumbs = [
     { name: "Home", url: "https://www.msns.edu.pk" },
     { name: "Campus Life", url: "https://www.msns.edu.pk/campus" },
   ];
-
   return (
     <>
       <BreadcrumbSchema items={breadcrumbs} />
-      <main className="min-h-screen bg-linear-to-b from-slate-50 via-white to-emerald-50/30 pt-24 pb-20">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          {/* Header */}
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-100 px-4 py-1.5 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
-              <Sparkles className="h-3.5 w-3.5" /> World-Class Infrastructure
+      <main className="min-h-screen overflow-x-clip bg-linear-to-b from-emerald-950 via-emerald-900 to-slate-50 pt-24">
+        {/* Hero */}
+        <section className="container mx-auto max-w-6xl px-4 pt-10 pb-14 text-center md:px-6">
+          <span className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-1.5 text-xs font-bold tracking-widest text-amber-300 uppercase">
+            <Sparkles className="h-3.5 w-3.5" /> World-Class Infrastructure
+          </span>
+          <h1 className="mx-auto mb-5 max-w-3xl text-4xl font-black tracking-tight text-white md:text-6xl">
+            A Campus Built for{" "}
+            <span className="bg-linear-to-r from-amber-300 via-yellow-200 to-emerald-300 bg-clip-text text-transparent">
+              Discovery &amp; Safety
             </span>
-            <h1 className="mb-4 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-              A Campus Built for{" "}
-              <span className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                Discovery & Safety
-              </span>
-            </h1>
-            <p className="text-base leading-relaxed text-slate-600 md:text-lg">
-              Explore the cutting-edge facilities that empower MSNS students
-              every day—from solar-powered classrooms to advanced AI computing
-              and science laboratories.
-            </p>
-          </div>
-
-          {/* Facilities Grid */}
-          <div className="mb-20 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {facilities.map((fac) => (
-              <div
-                key={fac.title}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs transition-all duration-300 hover:shadow-lg"
-              >
-                <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50 text-emerald-600">
-                    <fac.icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-xs font-semibold tracking-wider text-emerald-600 uppercase">
-                    {fac.subtitle}
-                  </span>
-                  <h3 className="mt-1 mb-3 text-2xl font-bold text-slate-900">
-                    {fac.title}
-                  </h3>
-                  <p className="mb-6 text-sm leading-relaxed text-slate-600">
-                    {fac.description}
-                  </p>
-                  <div className="space-y-2.5">
-                    {fac.points.map((point) => (
-                      <div
-                        key={point}
-                        className="flex items-start gap-2.5 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>{point}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+          </h1>
+          <p className="mx-auto mb-10 max-w-2xl leading-relaxed text-emerald-100/80 md:text-lg">
+            Solar-powered classrooms, AI computing, science laboratories and
+            a ground full of morning assembly energy — tour the facilities
+            that empower MSNS students every day.
+          </p>
+          <div className="mx-auto mb-12 grid max-w-3xl grid-cols-2 gap-3 md:grid-cols-4">
+            {stats.map((st) => (
+              <div key={st.label} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
+                <div className="text-3xl font-black text-amber-300">{st.value}</div>
+                <div className="mt-1 text-xs font-semibold tracking-widest text-emerald-100/70 uppercase">{st.label}</div>
               </div>
             ))}
           </div>
-
-          {/* Campus Location Map Banner */}
-          <div className="mb-16 flex flex-col items-center justify-between gap-8 rounded-3xl bg-linear-to-br from-slate-900 via-emerald-950 to-slate-900 p-8 text-white shadow-xl md:flex-row md:p-12">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {photos.map((key, i) => (
+              <div key={key} className={`overflow-hidden rounded-3xl border-2 border-amber-300/30 shadow-2xl ${i % 2 ? "md:translate-y-6" : ""}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/api/images/${key}`} alt="M. S. Naz High School campus life" loading={i ? "lazy" : "eager"} className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-110" />
+              </div>
+            ))}
+          </div>
+        </section>
+        <KineticMarquee />
+        {/* Facilities */}
+        <section className="container mx-auto max-w-6xl px-4 py-16 md:px-6">
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
+              Eight Pillars of <span className="text-emerald-700">Campus Life</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-slate-600">Hover a card — every facility is designed around one promise: Pursuit of Excellence.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {facilities.map((fac, i) => (
+              <TiltCard key={fac.title} max={5} className="h-full">
+                <article className="relative h-full overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-8 shadow-sm">
+                  <span aria-hidden className="pointer-events-none absolute -top-4 right-4 text-7xl font-black text-emerald-600/10 select-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-600 to-emerald-800 text-amber-300 shadow-lg">
+                    <fac.icon className="h-7 w-7" />
+                  </div>
+                  <span className="text-xs font-bold tracking-widest text-amber-600 uppercase">{fac.subtitle}</span>
+                  <h3 className="mt-1 mb-3 text-2xl font-bold text-slate-900">{fac.title}</h3>
+                  <p className="mb-6 text-sm leading-relaxed text-slate-600">{fac.description}</p>
+                  <ul className="space-y-2.5">
+                    {fac.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </TiltCard>
+            ))}
+          </div>
+          {/* Location CTA */}
+          <div className="mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[2rem] bg-linear-to-br from-emerald-950 via-emerald-900 to-slate-900 p-8 text-white shadow-2xl md:flex-row md:p-12">
             <div className="max-w-xl">
-              <span className="mb-2 block text-xs font-bold tracking-widest text-emerald-400 uppercase">
-                Prime Location
-              </span>
-              <h2 className="mb-3 text-3xl font-bold">
-                Easily Accessible on G.T. Road, Ghakhar
-              </h2>
-              <p className="mb-6 text-sm leading-relaxed text-slate-300 md:text-base">
-                Conveniently located directly opposite Model Police Station,
-                Ghakhar Mandi (Postal Code 52200), providing effortless transit
-                from both Wazirabad and Gujranwala.
+              <span className="mb-2 block text-xs font-bold tracking-widest text-amber-300 uppercase">Prime Location</span>
+              <h2 className="mb-3 text-3xl font-black">Easily Accessible on G.T. Road, Ghakhar</h2>
+              <p className="mb-6 text-sm leading-relaxed text-emerald-100/80 md:text-base">
+                Directly opposite Model Police Station, Ghakhar Mandi (52200) —
+                effortless transit from Wazirabad and Gujranwala, with transport
+                covering 34 surrounding towns and villages.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-emerald-400"
-                >
-                  Contact Admissions Office <ArrowRight className="h-4 w-4" />
+                <Link href="/admission" className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-black text-emerald-950 shadow-md transition hover:bg-amber-300">
+                  Apply for Admission <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href="https://maps.google.com/?q=32.2818,74.1481"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/20"
-                >
+                <a href="https://maps.google.com/?q=32.2818,74.1481" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
                   Open in Google Maps
                 </a>
               </div>
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/api/images/logos/Official_LOGO_grn_ic9ldd.png" alt="M. S. Naz High School crest" loading="lazy" className="w-36 shrink-0 rounded-3xl bg-white/95 p-3 shadow-2xl md:w-44" />
           </div>
-        </div>
+        </section>
       </main>
     </>
   );
