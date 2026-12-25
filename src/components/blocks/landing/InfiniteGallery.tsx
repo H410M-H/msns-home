@@ -580,7 +580,9 @@ export default function InfiniteGallery({
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/[0.06] blur-[150px]" />
 
         <div className={`relative h-full w-full ${className}`} style={style}>
-          {webglSupported ? (
+          {!images?.length ? (
+            <GalleryLoader />
+          ) : webglSupported ? (
             <Suspense fallback={<GalleryLoader />}>
               <Canvas
                 camera={{ position: [0, 0, 10], fov: 60 }}

@@ -22,6 +22,7 @@ export default function NinthResultPopup({ onClose }: NinthResultPopupProps) {
   }, [onClose]);
 
   useEffect(() => {
+    let interval: ReturnType<typeof setInterval> | undefined;
     // Show popup shortly after mount
     const showTimer = setTimeout(() => {
       setIsVisible(true);
@@ -35,19 +36,23 @@ export default function NinthResultPopup({ onClose }: NinthResultPopupProps) {
         zIndex: 100,
       };
 
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         const timeLeft = animationEnd - Date.now();
         if (timeLeft <= 0) {
-          clearInterval(interval);
+          if (interval) clearInterval(interval);
           return;
         }
         const particleCount = 50 * (timeLeft / duration);
-        void confetti(
-          Object.assign({}, defaults, {
-            particleCount,
-            origin: { x: Math.random(), y: Math.random() - 0.2 },
-          }),
-        );
+        try {
+          void confetti(
+            Object.assign({}, defaults, {
+              particleCount,
+              origin: { x: Math.random(), y: Math.random() - 0.2 },
+            }),
+          )?.catch(() => undefined);
+        } catch {
+          // Confetti is decorative; never let it break the page.
+        }
       }, 250);
     }, 500);
 
@@ -59,6 +64,7 @@ export default function NinthResultPopup({ onClose }: NinthResultPopupProps) {
     return () => {
       clearTimeout(showTimer);
       clearTimeout(autoCloseTimer);
+      if (interval) clearInterval(interval);
     };
   }, [handleClose]);
 
@@ -154,6 +160,9 @@ export default function NinthResultPopup({ onClose }: NinthResultPopupProps) {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 768px) 50vw, 25vw"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="rounded-full border border-indigo-400/30 bg-indigo-600/90 px-3 py-1.5 text-xs font-bold text-white">

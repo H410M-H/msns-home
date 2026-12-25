@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { s3Client, BUCKET } from "~/lib/s3";
 import { isInlineMediaType, isPublicMediaKey } from "~/lib/media-keys";
+import { streamFromMediaDomain } from "~/lib/media-fallback";
 
 export const dynamic = "force-dynamic";
 
@@ -70,14 +71,15 @@ export async function GET(
     }
 
     // Public media also lives on the R2 custom domain. If server-side S3
-    // credentials are missing or rotated, redirect there instead of
-    // blanking the site. Only public prefixes reach this point.
+    // credentials are missing or rotated, stream it same-origin instead of
+    // blanking the site or breaking WebGL textures with a cross-origin
+    // redirect. Only public prefixes reach this point.
     if (key && isPublicMediaKey(key)) {
-      const mediaUrl = new URL(
-        key.split("/").map(encodeURIComponent).join("/"),
-        "https://media.msns.edu.pk/",
-      );
-      return NextResponse.redirect(mediaUrl, 307);
+      const rawRange = request.headers.get("range");
+      const rangeHeader =
+        rawRange && /^bytes=\d*-\d*$/.test(rawRange) ? rawRange : undefined;
+      const streamed = await streamFromMediaDomain(key, rangeHeader);
+      if (streamed) return streamed;
     }
 
     return new NextResponse("Internal server error", { status: 500 });

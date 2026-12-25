@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Loader2 } from "lucide-react";
 import { HeroHome } from "~/components/blocks/landing/HeroSection";
 import { Toaster } from "~/components/ui/sonner";
+import ErrorBoundary from "~/components/error-boundary";
 
 const FeaturesSection = dynamic(() =>
   import("~/components/blocks/landing/FeaturesSection").then(
@@ -102,14 +103,16 @@ export default function HomeClient() {
         if (!res.ok) throw new Error("Failed to fetch gallery");
         const data = (await res.json()) as { images: GalleryImage[] };
 
-        if (data.images && data.images.length > 0) {
+        if (Array.isArray(data?.images) && data.images.length > 0) {
           const imagesOnly = data.images.filter((img) => {
-            const filename = img.key.split("/").pop() ?? "";
+            const filename = img?.key?.split("/").pop() ?? "";
             const isVideo =
               /\.(mp4|webm|ogg|mov)$/i.test(filename) ||
-              img.key.startsWith("videos/");
+              img.key?.startsWith("videos/");
             return (
-              !isVideo && img.key.toLowerCase().startsWith("gallery/landing/")
+              !isVideo &&
+              typeof img.url === "string" &&
+              img.key?.toLowerCase().startsWith("gallery/landing/")
             );
           });
 
@@ -134,17 +137,25 @@ export default function HomeClient() {
     <main className="min-h-screen bg-linear-to-br from-green-800/60 to-emerald-50 font-sans">
       <HeroHome />
       {showNinthResult && (
-        <NinthResultPopup
-          onClose={() => {
-            setShowNinthResult(false);
-            setShowPopupAd(true);
-          }}
-        />
+        <ErrorBoundary
+          fallback={null}
+        >
+          <NinthResultPopup
+            onClose={() => {
+              setShowNinthResult(false);
+              setShowPopupAd(true);
+            }}
+          />
+        </ErrorBoundary>
       )}
-      {showPopupAd && <PopupAd />}
+      {showPopupAd && (
+        <ErrorBoundary>
+          <PopupAd />
+        </ErrorBoundary>
+      )}
       <Toaster richColors closeButton />
       <FeaturesSection />
-      <InfiniteGallery images={galleryImages} speed={1.0} visibleCount={12} />
+      <ErrorBoundary><InfiniteGallery images={galleryImages} speed={1.0} visibleCount={12} /></ErrorBoundary>
       <LMSAppShowcase />
       <QuickLinksSection />
       <TestimonialsSection />
