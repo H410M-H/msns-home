@@ -9,10 +9,11 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ key: string[] }> },
 ) {
+  let key = "";
   try {
     const p = await params;
     const keyArray = p.key;
-    const key = keyArray.join("/");
+    key = keyArray.join("/");
 
     if (!key) {
       return new NextResponse("Image key is required", { status: 400 });
@@ -66,6 +67,17 @@ export async function GET(
 
     if (error instanceof Error && error.name === "NoSuchKey") {
       return new NextResponse("Image not found", { status: 404 });
+    }
+
+    // Public media also lives on the R2 custom domain. If server-side S3
+    // credentials are missing or rotated, redirect there instead of
+    // blanking the site. Only public prefixes reach this point.
+    if (key && isPublicMediaKey(key)) {
+      const mediaUrl = new URL(
+        key.split("/").map(encodeURIComponent).join("/"),
+        "https://media.msns.edu.pk/",
+      );
+      return NextResponse.redirect(mediaUrl, 307);
     }
 
     return new NextResponse("Internal server error", { status: 500 });
