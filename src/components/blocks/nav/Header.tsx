@@ -67,9 +67,11 @@ export const Header = ({ className, forceWhiteBg, ...props }: HeaderProps) => {
     <header
       className={cn(
         `fixed top-0 right-0 left-0 z-50 transition-all duration-300`,
-        isWhiteBg
-          ? "border-b border-gray-100 bg-white/95 shadow-xs backdrop-blur-md"
-          : "bg-transparent",
+        isOpen
+          ? "bg-emerald-950"
+          : isWhiteBg
+            ? "border-b border-gray-100 bg-white/95 shadow-xs backdrop-blur-md"
+            : "bg-transparent",
         className,
       )}
       {...props}
@@ -138,7 +140,7 @@ export const Header = ({ className, forceWhiteBg, ...props }: HeaderProps) => {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="fixed inset-0 z-40 flex flex-col justify-between bg-emerald-950/95 px-6 pt-20 pb-8 backdrop-blur-xl md:hidden"
+              className="fixed inset-0 z-40 flex flex-col justify-between bg-emerald-950 px-6 pt-20 pb-8 md:hidden"
             >
               <nav className="py-2">
                 <ul className="flex flex-col space-y-2">
@@ -156,8 +158,8 @@ export const Header = ({ className, forceWhiteBg, ...props }: HeaderProps) => {
                           className={cn(
                             "block rounded-xl px-4 py-3 text-base font-medium transition-colors",
                             active
-                              ? "border border-emerald-500/30 bg-emerald-500/20 font-semibold text-emerald-300"
-                              : "text-white/90 hover:bg-white/10 hover:text-white",
+                              ? "border border-emerald-400 bg-emerald-800 font-semibold text-white"
+                              : "bg-emerald-900 text-white hover:bg-emerald-800",
                           )}
                         >
                           {link.name}
@@ -190,7 +192,12 @@ export const Header = ({ className, forceWhiteBg, ...props }: HeaderProps) => {
         </AnimatePresence>
 
         {/* Auth Section */}
-        <div className="flex items-center gap-2">
+        <div
+          className={cn(
+            "flex items-center gap-2",
+            isOpen && "invisible md:visible",
+          )}
+        >
           {isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
