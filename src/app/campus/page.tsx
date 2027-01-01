@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Tour M. S. Naz High School campus facilities: uninterrupted solar power, high-tech AI computer labs, modern science laboratories, and reliable bus transport.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/campus",
+    canonical: "https://msns.edu.pk/campus",
   },
   robots: {
     index: true,
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
     title: "Campus Facilities & Infrastructure | Solar, STEM & Transport",
     description:
       "Tour M. S. Naz High School campus facilities: uninterrupted solar power, high-tech AI computer labs, modern science laboratories, and reliable bus transport.",
-    url: "https://www.msns.edu.pk/campus",
+    url: "https://msns.edu.pk/campus",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M.S. Naz High School® Campus Facilities",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Campus Facilities & Infrastructure | Solar, STEM & Transport",
     description:
       "Tour M. S. Naz High School campus facilities: uninterrupted solar power, high-tech AI computer labs, modern science laboratories, and reliable bus transport.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -176,8 +176,8 @@ const photos = [
 
 export default function CampusPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Campus Life", url: "https://www.msns.edu.pk/campus" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Campus Life", url: "https://msns.edu.pk/campus" },
   ];
   return (
     <>
@@ -270,7 +270,7 @@ export default function CampusPage() {
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/api/images/logos/Official_LOGO_grn_ic9ldd.png" alt="M. S. Naz High School crest" loading="lazy" className="w-36 shrink-0 rounded-3xl bg-white/95 p-3 shadow-2xl md:w-44" />
+            <img src="/logo.svg" alt="M. S. Naz High School crest" loading="lazy" className="w-36 shrink-0 rounded-3xl bg-white/95 p-3 shadow-2xl md:w-44" />
           </div>
         </section>
       </main>

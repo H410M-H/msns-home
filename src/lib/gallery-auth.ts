@@ -6,8 +6,10 @@ import type { NextRequest } from "next/server";
  * If the secret is not set, every request is rejected outside development.
  * The comparison is constant-time so the secret can't be guessed by timing.
  */
-export function isGalleryRequestAuthorized(request: NextRequest): boolean {
-  const secret = process.env.GALLERY_API_SECRET;
+export function isBearerAuthorized(
+  request: NextRequest,
+  secret: string | undefined,
+): boolean {
   if (!secret) {
     return process.env.NODE_ENV === "development";
   }
@@ -16,4 +18,8 @@ export function isGalleryRequestAuthorized(request: NextRequest): boolean {
   const expected = createHash("sha256").update(`Bearer ${secret}`).digest();
   const actual = createHash("sha256").update(header).digest();
   return timingSafeEqual(expected, actual);
+}
+
+export function isGalleryRequestAuthorized(request: NextRequest): boolean {
+  return isBearerAuthorized(request, process.env.GALLERY_API_SECRET);
 }

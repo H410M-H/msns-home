@@ -73,7 +73,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                 <div className="absolute -inset-2 rounded-xl bg-gradient-to-r from-green-400 to-pink-400 opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-30" />
                 <div className="relative rounded-2xl border border-white bg-white/80 p-3 shadow-sm backdrop-blur-sm transition-transform duration-500 group-hover:scale-105">
                   <Image
-                    src="/api/images/logos/Official_LOGO_grn_ic9ldd.png"
+                    src="/logo.svg"
                     alt="School Logo"
                     width={110}
                     height={110}

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Join M. S. Naz High School. Explore admissions criteria, transparent fee structures, merit scholarships, registration deadlines, and download the prospectus.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/admission",
+    canonical: "https://msns.edu.pk/admission",
   },
   robots: {
     index: true,
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
       "Admissions 2026–2027 | Fee Structure & Criteria | M. S. Naz High School®",
     description:
       "Join M. S. Naz High School. Explore admissions criteria, transparent fee structures, merit scholarships, registration deadlines, and download the prospectus.",
-    url: "https://www.msns.edu.pk/admission",
+    url: "https://msns.edu.pk/admission",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Logo",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
       "Admissions 2026–2027 | Fee Structure & Criteria | M. S. Naz High School®",
     description:
       "Join M. S. Naz High School. Explore admissions criteria, transparent fee structures, merit scholarships, registration deadlines, and download the prospectus.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 

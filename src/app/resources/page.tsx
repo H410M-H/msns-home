@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "BISE Gujranwala affiliation code 112199",
   ],
   alternates: {
-    canonical: "https://www.msns.edu.pk/resources",
+    canonical: "https://msns.edu.pk/resources",
   },
   robots: {
     index: true,
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
     title: "BISE Gujranwala Matric Resource Center | Pairing Schemes & Tips",
     description:
       "Access BISE Gujranwala 9th and 10th class pairing schemes, SLO model papers, 5-year past papers, and proven matriculation exam strategies curated by MSNS.",
-    url: "https://www.msns.edu.pk/resources",
+    url: "https://msns.edu.pk/resources",
     siteName: "M. S. Naz High School®",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "MSNS BISE Gujranwala Matric Resource Center",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title: "BISE Gujranwala Matric Resource Center | Pairing Schemes & Tips",
     description:
       "Access BISE Gujranwala 9th and 10th class pairing schemes, SLO model papers, 5-year past papers, and proven matriculation exam strategies curated by MSNS.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -203,10 +203,10 @@ const faqs = [
 
 export default function ResourcesPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
+    { name: "Home", url: "https://msns.edu.pk" },
     {
       name: "Matric Resource Center",
-      url: "https://www.msns.edu.pk/resources",
+      url: "https://msns.edu.pk/resources",
     },
   ];
 

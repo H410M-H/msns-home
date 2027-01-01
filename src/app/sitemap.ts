@@ -3,7 +3,7 @@ import { LOCATIONS_DATA } from "~/data/locations";
 import { MATRIC_TEXTBOOKS } from "~/data/matric-textbooks";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.msns.edu.pk";
+  const baseUrl = "https://msns.edu.pk";
   // lastModified is omitted on purpose: stamping every URL with the build time
   // tells crawlers nothing, and Google ignores lastmod values it finds inaccurate.
 

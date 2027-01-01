@@ -48,7 +48,7 @@ import {
 // Re-render daily so "years of service" stays correct without a redeploy.
 export const revalidate = 86400;
 
-const PAGE_URL = "https://www.msns.edu.pk/about";
+const PAGE_URL = "https://msns.edu.pk/about";
 const DESCRIPTION = `Since ${FOUNDING_YEAR}, M. S. Naz High School® in Ghakhar Mandi has offered Oxford-standard early and middle years, BISE Gujranwala matriculation (Code 112199), practical science and AI labs and a solar-powered campus. Our story, values and leadership.`;
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         alt: "M. S. Naz High School® logo",
       },
     ],
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About M. S. Naz High School® | Our Story, Values & Leadership",
     description: DESCRIPTION,
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -147,10 +147,10 @@ export default function AboutPage() {
     name: "About M. S. Naz High School®",
     description: DESCRIPTION,
     inLanguage: "en",
-    about: { "@id": "https://www.msns.edu.pk/#school" },
+    about: { "@id": "https://msns.edu.pk/#school" },
     mainEntity: {
       "@type": ["School", "EducationalOrganization"],
-      "@id": "https://www.msns.edu.pk/#school",
+      "@id": "https://msns.edu.pk/#school",
       name: school.name,
       foundingDate: String(FOUNDING_YEAR),
       founder: { "@type": "Person", name: `${school.founder} (Late)` },
@@ -179,7 +179,7 @@ export default function AboutPage() {
       />
       <BreadcrumbSchema
         items={[
-          { name: "Home", url: "https://www.msns.edu.pk" },
+          { name: "Home", url: "https://msns.edu.pk" },
           { name: "About", url: PAGE_URL },
         ]}
       />

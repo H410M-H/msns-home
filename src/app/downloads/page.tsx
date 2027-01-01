@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "Single National Curriculum textbooks",
   ],
   alternates: {
-    canonical: "https://www.msns.edu.pk/downloads",
+    canonical: "https://msns.edu.pk/downloads",
   },
   robots: {
     index: true,
@@ -60,13 +60,13 @@ export const metadata: Metadata = {
     title: "Official Downloads & Matric Academic Portal",
     description:
       "Download official school prospectus, admission forms, fee schedules, BISE Gujranwala matric model papers, past papers, and Punjab Board PCTB textbooks in PDF.",
-    url: "https://www.msns.edu.pk/downloads",
+    url: "https://msns.edu.pk/downloads",
     siteName: "M. S. Naz High School®",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Downloads & Resources",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     title: "Official Downloads & Matric Academic Portal",
     description:
       "Download official school prospectus, admission forms, fee schedules, BISE Gujranwala matric model papers, past papers, and Punjab Board PCTB textbooks in PDF.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -209,8 +209,8 @@ const downloadFaqs = [
 
 export default function DownloadsPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Downloads", url: "https://www.msns.edu.pk/downloads" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Downloads", url: "https://msns.edu.pk/downloads" },
   ];
 
   return (

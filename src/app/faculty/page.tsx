@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Meet the qualified faculty and leadership at MSNS. Expert educators with a 1:16 student-teacher ratio committed to Oxford curriculum and board exam success.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/faculty",
+    canonical: "https://msns.edu.pk/faculty",
   },
   robots: {
     index: true,
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     title: "Faculty & Mentors | Experienced Educators & Subject Specialists",
     description:
       "Meet the qualified faculty and leadership at MSNS. Expert educators with a 1:16 student-teacher ratio committed to Oxford curriculum and board exam success.",
-    url: "https://www.msns.edu.pk/faculty",
+    url: "https://msns.edu.pk/faculty",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M.S. Naz High School® Faculty",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Faculty & Mentors | Experienced Educators & Subject Specialists",
     description:
       "Meet the qualified faculty and leadership at MSNS. Expert educators with a 1:16 student-teacher ratio committed to Oxford curriculum and board exam success.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -166,8 +166,8 @@ const foundationalFaculty = [
 
 export default function FacultyPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Faculty", url: "https://www.msns.edu.pk/faculty" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Faculty", url: "https://msns.edu.pk/faculty" },
   ];
 
   return (

@@ -84,8 +84,8 @@ export const Header = ({ className, forceWhiteBg, ...props }: HeaderProps) => {
           aria-label="M.S. Naz High School Home"
         >
           <Image
-            src="/api/images/logos/Official_LOGO_grn_ic9ldd.png"
-            alt="Logo"
+            src="/logo.svg"
+            alt="M.S. Naz High School logo"
             width={50}
             height={50}
             priority

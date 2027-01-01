@@ -14,7 +14,7 @@ import { MotionEnhancer } from "~/components/motion/MotionEnhancer";
 import { SchoolSchema, LMSApplicationSchema } from "~/components/SEOSchema";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.msns.edu.pk"),
+  metadataBase: new URL("https://msns.edu.pk"),
   title: {
     default: "M. S. Naz High School® | Premier School in Wazirabad & Ghakhar",
     template: "%s | M. S. Naz High School®",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         type: "image/png",
       },
       {
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
         sizes: "any",
       },
     ],
-    shortcut: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
-    apple: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+    shortcut: "/icon.jpg",
+    apple: "/icon.jpg",
   },
   verification: {
     google: "UEssQjRtMsHt_ioT8H5RUA2Rnl0_9QEl0d8tL6JBi1E",
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
     title: "M. S. Naz High School® | Premier School in Wazirabad & Ghakhar",
     description:
       "Discover academic excellence at M. S. Naz High School Wazirabad. Offering Oxford curriculum, BISE Gujranwala matric distinctions, modern science labs, and LMS.",
-    url: "https://www.msns.edu.pk/",
+    url: "https://msns.edu.pk/",
     siteName: "M. S. Naz High School®",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Logo",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title: "M. S. Naz High School® | Premier School in Wazirabad & Ghakhar",
     description:
       "Discover academic excellence at M. S. Naz High School Wazirabad. Offering Oxford curriculum, BISE Gujranwala matric distinctions, modern science labs, and LMS.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
   appLinks: {
     web: {
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
   // the home page. Each page sets its own canonical instead.
   alternates: {
     types: {
-      "text/markdown": "https://www.msns.edu.pk/llms.txt",
+      "text/markdown": "https://msns.edu.pk/llms.txt",
     },
   },
   manifest: "/manifest.json",

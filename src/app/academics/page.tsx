@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Explore academic programs at MSNS featuring Oxford curriculum for primary and middle grades, BISE Gujranwala matric science streams, and advanced STEM education.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/academics",
+    canonical: "https://msns.edu.pk/academics",
   },
   robots: {
     index: true,
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     title: "Academic Programs & Curriculum | Oxford & BISE Matric",
     description:
       "Explore academic programs at MSNS featuring Oxford curriculum for primary and middle grades, BISE Gujranwala matric science streams, and advanced STEM education.",
-    url: "https://www.msns.edu.pk/academics",
+    url: "https://msns.edu.pk/academics",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M.S. Naz High School® Academics",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Academic Programs & Curriculum | Oxford & BISE Matric",
     description:
       "Explore academic programs at MSNS featuring Oxford curriculum for primary and middle grades, BISE Gujranwala matric science streams, and advanced STEM education.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -138,8 +138,8 @@ const pillars = [
 
 export default function AcademicsPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Academics", url: "https://www.msns.edu.pk/academics" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Academics", url: "https://msns.edu.pk/academics" },
   ];
 
   return (

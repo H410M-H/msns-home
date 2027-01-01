@@ -22,7 +22,7 @@ export default function NotFound() {
         <div className="mx-auto max-w-xl text-center">
           <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-green-100 bg-white p-3 shadow-xl">
             <Image
-              src="/api/images/logos/Official_LOGO_grn_ic9ldd.png"
+              src="/logo.svg"
               alt="M.S. Naz High School"
               width={70}
               height={70}

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "School transport Wazirabad",
   ],
   alternates: {
-    canonical: "https://www.msns.edu.pk/wazirabad",
+    canonical: "https://msns.edu.pk/wazirabad",
   },
   robots: {
     index: true,
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
       "Best High School for Wazirabad Students | Daily Bus Commute & Admissions",
     description:
       "Top-ranked high school serving Wazirabad students with dedicated school bus routes, Oxford-aligned curriculum, and top BISE Gujranwala matric results.",
-    url: "https://www.msns.edu.pk/wazirabad",
+    url: "https://msns.edu.pk/wazirabad",
     siteName: "M. S. Naz High School®",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Wazirabad Campus",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       "Best High School for Wazirabad Students | Daily Bus Commute & Admissions",
     description:
       "Top-ranked high school serving Wazirabad students with dedicated school bus routes, Oxford-aligned curriculum, and top BISE Gujranwala matric results.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -113,8 +113,8 @@ const wazirabadFaqs = [
 
 export default function WazirabadLandingPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Wazirabad High School", url: "https://www.msns.edu.pk/wazirabad" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Wazirabad High School", url: "https://msns.edu.pk/wazirabad" },
   ];
 
   return (

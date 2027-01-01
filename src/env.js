@@ -28,6 +28,9 @@ export const env = createEnv({
     GALLERY_API_SECRET: z.string().min(16).optional(),
     // Google Places reviews on the home page.
     GOOGLE_MAPS_API_KEY: z.string().optional(),
+    ADMISSION_ADMIN_SECRET: z.string().optional(),
+    UPSTASH_REDIS_REST_URL: z.string().optional(),
+    UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
   },
 
   /**
@@ -75,6 +78,9 @@ export const env = createEnv({
     SMTP_PASS: process.env.SMTP_PASS,
     GALLERY_API_SECRET: process.env.GALLERY_API_SECRET,
     GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY,
+    ADMISSION_ADMIN_SECRET: process.env.ADMISSION_ADMIN_SECRET,
+    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
   },
   skipValidation:
     !!process.env.SKIP_ENV_VALIDATION ||

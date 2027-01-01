@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Explore BISE Gujranwala board examination results and honors at MSNS. Over 22 years of academic excellence, 100% matric pass rates, and distinction holders.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/achievements",
+    canonical: "https://msns.edu.pk/achievements",
   },
   robots: {
     index: true,
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: "Academic Achievements & Board Results | 100% Matric Pass",
     description:
       "Explore BISE Gujranwala board examination results and honors at MSNS. Over 22 years of academic excellence, 100% matric pass rates, and distinction holders.",
-    url: "https://www.msns.edu.pk/achievements",
+    url: "https://msns.edu.pk/achievements",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M.S. Naz High School® Achievements",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Academic Achievements & Board Results | 100% Matric Pass",
     description:
       "Explore BISE Gujranwala board examination results and honors at MSNS. Over 22 years of academic excellence, 100% matric pass rates, and distinction holders.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -281,8 +281,8 @@ const alumniDestinations = [
 
 export default function AchievementsPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Achievements", url: "https://www.msns.edu.pk/achievements" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Achievements", url: "https://msns.edu.pk/achievements" },
   ];
 
   return (
