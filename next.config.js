@@ -94,6 +94,9 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Standalone server bundle for Syncbay runner deployment
+  // (.next/standalone/server.js); Vercel ignores this output mode.
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["nodemailer"],
