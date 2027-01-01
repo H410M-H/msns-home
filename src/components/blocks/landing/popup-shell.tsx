@@ -4,19 +4,17 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 /**
- * Shared transparent-glass shell for the two homepage popups.
+ * Shared transparent-glass shell for the single homepage popup.
  * Accessible dialog: labelled, Esc to close, focus lands on close,
  * body scroll locked while open, backdrop tap closes, safe-area
  * padding on mobile, respects prefers-reduced-motion.
  */
 export function PopupShell({
-  step,
   labelledBy,
   onClose,
   wide,
   children,
 }: {
-  step: 1 | 2;
   labelledBy: string;
   onClose: () => void;
   wide?: boolean;
@@ -79,23 +77,7 @@ export function PopupShell({
           className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-white/5 to-emerald-400/10"
         />
         <div className="relative">
-          <div className="flex items-center justify-between px-5 pt-4 sm:px-7">
-            <div
-              className="flex items-center gap-2"
-              aria-label={`Popup ${step} of 2`}
-            >
-              {[1, 2].map((n) => (
-                <span
-                  key={n}
-                  className={`h-1.5 rounded-full transition-all ${
-                    n === step ? "w-8 bg-amber-300" : "w-3 bg-white/40"
-                  }`}
-                />
-              ))}
-              <span className="ml-1 text-[11px] font-semibold tracking-widest text-white/80 uppercase">
-                {step} / 2
-              </span>
-            </div>
+          <div className="flex items-center justify-end px-5 pt-4 sm:px-7">
             <button
               ref={closeRef}
               onClick={onClose}
