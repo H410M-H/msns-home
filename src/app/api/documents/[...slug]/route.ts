@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { s3Client, BUCKET } from "~/lib/s3";
 import fs from "fs";
+import { validateDocumentSlug } from "~/lib/document-keys";
 import path from "path";
 
 export const dynamic = "force-dynamic";
@@ -17,11 +18,15 @@ export async function GET(
       return new NextResponse("Document filename is required", { status: 400 });
     }
 
-    const filename = slug[slug.length - 1] ?? "";
-    // Sanitize filename to prevent directory traversal
-    const safeFilename = path.basename(filename);
-    const rangeHeader = request.headers.get("range");
-    const subpath = slug.map((s) => path.basename(s)).join("/");
+    const segments = validateDocumentSlug(slug);
+    if (!segments) {
+      return new NextResponse("Document not found", { status: 404 });
+    }
+    const safeFilename = segments[segments.length - 1]!;
+    const rawRange = request.headers.get("range");
+    const rangeHeader =
+      rawRange && /^bytes=\d*-\d*$/.test(rawRange) ? rawRange : undefined;
+    const subpath = segments.join("/");
 
     // Keys to search in Cloudflare R2
     const candidateKeys = [
@@ -38,7 +43,7 @@ export async function GET(
         const command = new GetObjectCommand({
           Bucket: BUCKET,
           Key: key,
-          Range: rangeHeader ?? undefined,
+          Range: rangeHeader,
         });
 
         const response = await s3Client.send(command);
@@ -68,6 +73,7 @@ export async function GET(
             headers.set("Content-Range", response.ContentRange);
           }
           headers.set("Cache-Control", "public, max-age=31536000, immutable");
+          headers.set("X-Content-Type-Options", "nosniff");
 
           const status = response.ContentRange ? 206 : 200;
           return new NextResponse(stream, { status, headers });
@@ -84,7 +90,10 @@ export async function GET(
       path.join(process.cwd(), "public", "documents", "notes", safeFilename),
     ];
 
-    for (const localPath of candidateLocalPaths) {
+    const documentsRoot = path.resolve(process.cwd(), "public", "documents");
+    for (const candidate of candidateLocalPaths) {
+      const localPath = path.resolve(candidate);
+      if (!localPath.startsWith(documentsRoot + path.sep)) continue;
       if (fs.existsSync(localPath)) {
         const fileBuffer = fs.readFileSync(localPath);
         const headers = new Headers();

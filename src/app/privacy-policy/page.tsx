@@ -6,18 +6,18 @@ export const metadata: Metadata = {
   description:
     "Read the M. S. Naz High School privacy policy regarding student data protection, online admission records, parental confidentiality, and website digital security.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/privacy-policy",
+    canonical: "https://msns.edu.pk/privacy-policy",
   },
   openGraph: {
     title: "Privacy Policy & Student Data Protection",
     description:
       "How M. S. Naz High School protects student data, online admission records and parental confidentiality.",
-    url: "https://www.msns.edu.pk/privacy-policy",
+    url: "https://msns.edu.pk/privacy-policy",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         alt: "M.S. Naz High School® Logo",
       },
     ],

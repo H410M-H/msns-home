@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Contact M. S. Naz High School campus in Ghakhar Mandi & Wazirabad. Get admission helplines, official emails, campus visiting hours, and Google Maps directions.",
   alternates: {
-    canonical: "https://www.msns.edu.pk/contact",
+    canonical: "https://msns.edu.pk/contact",
   },
   robots: {
     index: true,
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     title: "Contact Admissions & Campus Office | Directions & Helplines",
     description:
       "Contact M. S. Naz High School campus in Ghakhar Mandi & Wazirabad. Get admission helplines, official emails, campus visiting hours, and Google Maps directions.",
-    url: "https://www.msns.edu.pk/contact",
+    url: "https://msns.edu.pk/contact",
     siteName: "M. S. Naz High School®",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M.S. Naz High School® Logo",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Contact Admissions & Campus Office | Directions & Helplines",
     description:
       "Contact M. S. Naz High School campus in Ghakhar Mandi & Wazirabad. Get admission helplines, official emails, campus visiting hours, and Google Maps directions.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 

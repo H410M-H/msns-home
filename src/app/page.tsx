@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "Naz LMS portal",
   ],
   alternates: {
-    canonical: "https://www.msns.edu.pk",
+    canonical: "https://msns.edu.pk",
   },
   robots: {
     index: true,
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     title: "M. S. Naz High School® | Top Matric & Oxford School in Wazirabad",
     description:
       "Discover academic excellence at M. S. Naz High School Wazirabad. Offering Oxford curriculum, BISE Gujranwala matric distinctions, modern science labs, and LMS.",
-    url: "https://www.msns.edu.pk",
+    url: "https://msns.edu.pk",
     siteName: "M. S. Naz High School®",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Logo",
@@ -56,19 +56,14 @@ export const metadata: Metadata = {
     title: "M. S. Naz High School® | Top Matric & Oxford School in Wazirabad",
     description:
       "Discover academic excellence at M. S. Naz High School Wazirabad. Offering Oxford curriculum, BISE Gujranwala matric distinctions, modern science labs, and LMS.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
 export default function Home() {
   return (
     <>
-      {/* Preload logo for header and initial hero video */}
-      <link
-        rel="preload"
-        href="/api/images/logos/Official_LOGO_grn_ic9ldd.png"
-        as="image"
-      />
+      {/* Preload initial hero video */}
       <link
         rel="preload"
         href="/api/images/videos/clip1_awtegx.mp4"

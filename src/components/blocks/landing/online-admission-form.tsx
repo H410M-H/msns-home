@@ -783,7 +783,7 @@ export function OnlineAdmissionForm() {
             reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-emerald-400/80">
-            <a href="https://www.msns.edu.pk" className="hover:underline">
+            <a href="https://msns.edu.pk" className="hover:underline">
               Main Website
             </a>
             <span>•</span>

@@ -6,6 +6,11 @@ import {
   sendAdmissionEmails,
   type AdmissionFormData,
 } from "~/lib/email";
+import {
+  isAdmissionStorageConfigured,
+  persistAdmission,
+} from "~/lib/admissions";
+import { isRateLimited } from "~/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -47,28 +52,8 @@ const admissionSchema = z.object({
   website: z.string().optional(),
 });
 
-/*
- * Best-effort per-IP rate limit. It lives in this function instance's memory,
- * so it resets on cold starts and isn't shared between instances; it still
- * stops simple floods. Use a shared store (e.g. Vercel KV / Upstash) for a
- * hard limit.
- */
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
-const hits = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) {
-    for (const [key, times] of hits) {
-      if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key);
-    }
-  }
-  return recent.length > MAX_PER_WINDOW;
-}
 
 function clientIp(req: Request): string {
   return (
@@ -79,7 +64,7 @@ function clientIp(req: Request): string {
 }
 
 export async function POST(req: Request) {
-  if (isRateLimited(clientIp(req))) {
+  if (await isRateLimited(`admission:${clientIp(req)}`, MAX_PER_WINDOW, WINDOW_MS)) {
     return NextResponse.json(
       {
         error:
@@ -119,18 +104,6 @@ export async function POST(req: Request) {
     });
   }
 
-  if (!isEmailConfigured() && process.env.NODE_ENV === "production") {
-    console.error(
-      `[admission] SMTP is not configured; application ${registrationId} was not delivered`,
-    );
-    return NextResponse.json(
-      {
-        error:
-          "Online applications are temporarily unavailable. Please call or WhatsApp the school office to apply.",
-      },
-      { status: 503 },
-    );
-  }
 
   const applicationData: AdmissionFormData = {
     registrationId,
@@ -153,17 +126,36 @@ export async function POST(req: Request) {
     remarks: input.remarks ?? "",
   };
 
-  try {
-    // Dispatch emails to admin@msns.edu.pk and msnazhighschool@gmail.com
-    await sendAdmissionEmails(applicationData);
-  } catch (error) {
-    console.error(
-      `[admission] failed to send application ${registrationId}:`,
-      error,
-    );
+  // Durability first: persist to private R2 prefix before email, so an
+  // SMTP outage can no longer lose an application.
+  let stored = false;
+  if (isAdmissionStorageConfigured()) {
+    try {
+      await persistAdmission(applicationData);
+      stored = true;
+    } catch (error) {
+      console.error(`[admission] persist failed for ${registrationId}:`, error);
+    }
+  }
+  let emailed = false;
+  if (isEmailConfigured() || process.env.NODE_ENV !== "production") {
+    try {
+      await sendAdmissionEmails(applicationData);
+      emailed = true;
+    } catch (error) {
+      console.error(
+        `[admission] failed to send application ${registrationId}:`,
+        error,
+      );
+    }
+  }
+  if (!stored && !emailed) {
     return NextResponse.json(
-      { error: "Failed to submit application. Please try again later." },
-      { status: 500 },
+      {
+        error:
+          "Online applications are temporarily unavailable. Please call or WhatsApp the school office to apply.",
+      },
+      { status: 503 },
     );
   }
 

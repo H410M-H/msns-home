@@ -86,7 +86,7 @@ export async function generateMetadata({
       location.urduName,
     ],
     alternates: {
-      canonical: `https://www.msns.edu.pk/locations/${location.slug}`,
+      canonical: `https://msns.edu.pk/locations/${location.slug}`,
     },
     robots: {
       index: true,
@@ -95,12 +95,12 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://www.msns.edu.pk/locations/${location.slug}`,
+      url: `https://msns.edu.pk/locations/${location.slug}`,
       siteName: "M. S. Naz High School®",
       type: "website",
       images: [
         {
-          url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+          url: "/icon.jpg",
           width: 1200,
           height: 630,
           alt: `M. S. Naz High School Serving ${location.name}`,
@@ -111,7 +111,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+      images: ["/icon.jpg"],
     },
   };
 }
@@ -125,11 +125,11 @@ export default async function LocationPage({ params }: PageProps) {
   }
 
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Localities", url: "https://www.msns.edu.pk/ghakhar" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Localities", url: "https://msns.edu.pk/ghakhar" },
     {
       name: location.name,
-      url: `https://www.msns.edu.pk/locations/${location.slug}`,
+      url: `https://msns.edu.pk/locations/${location.slug}`,
     },
   ];
 
@@ -141,12 +141,12 @@ export default async function LocationPage({ params }: PageProps) {
   const schoolLdJson = {
     "@context": "https://schema.org",
     "@type": ["School", "EducationalOrganization", "LocalBusiness"],
-    "@id": `https://www.msns.edu.pk/locations/${location.slug}#school`,
+    "@id": `https://msns.edu.pk/locations/${location.slug}#school`,
     name: "M. S. Naz High School®",
-    url: "https://www.msns.edu.pk",
-    logo: "https://www.msns.edu.pk/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+    url: "https://msns.edu.pk",
+    logo: "https://msns.edu.pk/icon.jpg",
     image:
-      "https://www.msns.edu.pk/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+      "https://msns.edu.pk/icon.jpg",
     slogan:
       "#1 Top-Ranked High School in Ghakhar Mandi & Wazirabad | 100% Board Pass Rate",
     award: [

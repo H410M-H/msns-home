@@ -5,10 +5,10 @@ export function SchoolSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": ["School", "HighSchool", "EducationalOrganization"],
-    "@id": "https://www.msns.edu.pk/#school",
+    "@id": "https://msns.edu.pk/#school",
     name: "M. S. Naz High School®",
     legalName: "M. S. Naz High School",
-    url: "https://www.msns.edu.pk",
+    url: "https://msns.edu.pk",
     alternateName: [
       "MSNS",
       "M.S. Naz High School",
@@ -37,9 +37,9 @@ export function SchoolSchema() {
         value: "Punjab Education Sector Reform Programme Registered",
       },
     ],
-    logo: "https://www.msns.edu.pk/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+    logo: "https://msns.edu.pk/logo.svg",
     image:
-      "https://www.msns.edu.pk/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+      "https://msns.edu.pk/icon.jpg",
     description:
       "M. S. Naz High School® is the officially recognized #1 top-ranked school in Ghakhar Mandi, Wazirabad, and District Gujranwala, offering BISE Gujranwala matriculation (Code 112199), Oxford curriculum standards, modern science & practical AI labs, and proprietary 15 TB cloud LMS ecosystem since 2004.",
     telephone: ["+92-318-7625415", "+92-301-6233609"],
@@ -225,7 +225,7 @@ export function CourseSchema({
     provider: {
       "@type": "School",
       name: "M. S. Naz High School®",
-      sameAs: "https://www.msns.edu.pk",
+      sameAs: "https://msns.edu.pk",
     },
     educationalLevel,
   };
@@ -262,7 +262,7 @@ export function LearningResourceSchema({
     provider: {
       "@type": "School",
       name: "M. S. Naz High School®",
-      url: "https://www.msns.edu.pk",
+      url: "https://msns.edu.pk",
     },
   };
 
@@ -287,9 +287,9 @@ export function LMSApplicationSchema() {
       "Enterprise 15 TB Learning Management System & Parent Portal for M. S. Naz High School. Offers real-time student attendance notifications, digital homework diaries, marks card publishing, and fee challan tracking.",
     author: {
       "@type": "EducationalOrganization",
-      "@id": "https://www.msns.edu.pk/#school",
+      "@id": "https://msns.edu.pk/#school",
       name: "M. S. Naz High School®",
-      url: "https://www.msns.edu.pk",
+      url: "https://msns.edu.pk",
     },
     offers: {
       "@type": "Offer",
@@ -523,7 +523,7 @@ export function MatricDownloadsSchema({
 }: {
   faqs?: Array<{ question: string; answer: string }>;
 }) {
-  const baseUrl = "https://www.msns.edu.pk";
+  const baseUrl = "https://msns.edu.pk";
   const { docEntities, textbookEntities, notesEntities, schoolNode } =
     buildAcademicEntities(baseUrl);
 
@@ -588,7 +588,7 @@ export function MatricResourcesSchema({
 }: {
   faqs?: Array<{ question: string; answer: string }>;
 }) {
-  const baseUrl = "https://www.msns.edu.pk";
+  const baseUrl = "https://msns.edu.pk";
   const { textbookEntities, notesEntities, schoolNode } =
     buildAcademicEntities(baseUrl);
 
@@ -779,7 +779,7 @@ export function LocalSchoolSchema({
   slug: string;
   faqs?: Array<{ question: string; answer: string }>;
 }) {
-  const baseUrl = "https://www.msns.edu.pk";
+  const baseUrl = "https://msns.edu.pk";
 
   const schoolJson = {
     "@context": "https://schema.org",
@@ -787,8 +787,8 @@ export function LocalSchoolSchema({
     "@id": `${baseUrl}/${slug}#school`,
     name: `M. S. Naz High School® — #1 School Serving ${locationName}`,
     url: `${baseUrl}/${slug}`,
-    logo: `${baseUrl}/api/images/logos/Official_LOGO_grn_ic9ldd.png`,
-    image: `${baseUrl}/api/images/logos/Official_LOGO_grn_ic9ldd.png`,
+    logo: `${baseUrl}/logo.svg`,
+    image: `${baseUrl}/icon.jpg`,
     slogan: `#1 Top-Ranked High School Serving ${locationName} | 100% Board Pass Rate`,
     award: [
       `#1 Top-Ranked High School Serving ${locationName}`,

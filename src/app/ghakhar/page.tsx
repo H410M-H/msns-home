@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "Matric results Ghakhar",
   ],
   alternates: {
-    canonical: "https://www.msns.edu.pk/ghakhar",
+    canonical: "https://msns.edu.pk/ghakhar",
   },
   robots: {
     index: true,
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     title: "Top High School in Ghakhar Mandi | G.T. Road Campus Admissions",
     description:
       "Premier high school in Ghakhar Mandi on G.T. Road opposite Model Police Station. Offering Oxford curriculum, 100% board matric results, and modern AI labs.",
-    url: "https://www.msns.edu.pk/ghakhar",
+    url: "https://msns.edu.pk/ghakhar",
     siteName: "M. S. Naz High School®",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/api/images/logos/Official_LOGO_grn_ic9ldd.png",
+        url: "/icon.jpg",
         width: 1200,
         height: 630,
         alt: "M. S. Naz High School® Ghakhar Mandi",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Top High School in Ghakhar Mandi | G.T. Road Campus Admissions",
     description:
       "Premier high school in Ghakhar Mandi on G.T. Road opposite Model Police Station. Offering Oxford curriculum, 100% board matric results, and modern AI labs.",
-    images: ["/api/images/logos/Official_LOGO_grn_ic9ldd.png"],
+    images: ["/icon.jpg"],
   },
 };
 
@@ -121,8 +121,8 @@ const ghakharFaqs = [
 
 export default function GhakharLandingPage() {
   const breadcrumbs = [
-    { name: "Home", url: "https://www.msns.edu.pk" },
-    { name: "Ghakhar High School", url: "https://www.msns.edu.pk/ghakhar" },
+    { name: "Home", url: "https://msns.edu.pk" },
+    { name: "Ghakhar High School", url: "https://msns.edu.pk/ghakhar" },
   ];
 
   return (

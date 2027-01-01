@@ -135,6 +135,22 @@ export async function sendAdmissionEmails(raw: AdmissionFormData) {
       ),
       html: htmlContent,
     });
+    // Parent acknowledgement with registration ID (best-effort).
+    try {
+      await transporter.sendMail({
+        from: `"MSNS Admissions" <${user}>`,
+        to: raw.email,
+        subject: singleLine(
+          `MSNS admission application received - Ref: ${raw.registrationId}`,
+        ),
+        text: `Assalam-o-Alaikum ${raw.guardianName},\n\nWe have received the admission application for ${raw.studentName} (${raw.gradeApplying}). Your registration ID is ${raw.registrationId}. Please keep it for reference; the school office will contact you.\n\nM. S. Naz High School`,
+      });
+    } catch (error) {
+      console.error(
+        `[admission] parent acknowledgement failed for ${raw.registrationId}:`,
+        error,
+      );
+    }
   } else {
     // Development only: the API route refuses to accept applications in
     // production when SMTP is not configured.
