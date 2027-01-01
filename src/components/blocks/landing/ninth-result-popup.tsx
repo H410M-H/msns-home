@@ -48,7 +48,6 @@ export default function NinthResultPopup({ onClose }: { onClose: () => void }) {
   if (!isVisible) return null;
   return (
     <PopupShell
-      step={1}
       labelledBy="ninth-popup-title"
       onClose={handleClose}
       wide

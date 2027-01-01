@@ -47,7 +47,7 @@ export default function PopupAd() {
         k.includes("social_posts") ||
         k.includes("notification") ||
         k.includes("results/"),
-      8,
+      4,
     )
       .then((imgs) => {
         if (imgs.length > 0) setPosts(imgs);
@@ -60,7 +60,6 @@ export default function PopupAd() {
 
   return (
     <PopupShell
-      step={2}
       labelledBy="popup-ad-title"
       onClose={() => setIsVisible(false)}
       wide
@@ -68,7 +67,7 @@ export default function PopupAd() {
       <div className="px-5 pb-6 sm:px-8 sm:pb-8">
         <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-emerald-400/20 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-emerald-100 uppercase backdrop-blur">
-            <Award size={13} /> Latest board result
+            <Award size={13} /> Results announced
           </span>
           <h2
             id="popup-ad-title"
@@ -77,12 +76,13 @@ export default function PopupAd() {
             M.S. Naz High School
           </h2>
           <p className="mt-1 text-sm text-white/85">
-            Latest announced board result — 10th ({tenth.year}) and 9th ({ninth.year}) toppers.
+            Latest board toppers — 10th ({tenth.year}) and 9th ({ninth.year}), in one place.
           </p>
         </div>
 
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
         {[{label:`10th Class · ${tenth.year}`,data:tenth,total:1200},{label:`9th Class · ${ninth.year}`,data:ninth,total:600}].map(({label,data,total})=>(
-          <div key={label} className="mt-5">
+          <div key={label}>
             <h3 className="text-sm font-black tracking-wide text-amber-200 uppercase">🏆 {label} toppers</h3>
             <ol className="mt-2 flex flex-col gap-2">
               {data.list.map((a,i)=>(
@@ -92,6 +92,7 @@ export default function PopupAd() {
                 </li>))}
             </ol>
           </div>))}
+        </div>
         <Link href="/achievements" className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/20">All achievers &amp; full results <ArrowRight size={15} /></Link>
 
         {/* Recent announcements / result images */}
@@ -100,7 +101,7 @@ export default function PopupAd() {
           announcements &amp; results
         </h3>
         <div className="-mx-5 mt-3 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
-          {posts.slice(0, 8).map((post, i) => (
+          {posts.slice(0, 4).map((post, i) => (
             <a
               key={post.src + i}
               href={post.src}
